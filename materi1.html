@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi 1 | Konsep Dasar Jaringan Komputer</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7fbff;
+      color: #26384a;
+      line-height: 1.7;
+    }
+
+    header {
+      background: white;
+      padding: 15px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1266b3;
+    }
+
+    .logo span {
+      color: #e9ad00;
+    }
+
+    nav {
+      display: flex;
+      gap: 23px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #34495e;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #1477cf;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: #1266b3;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    .page-banner {
+      background: linear-gradient(120deg, #dcefff, #f5faff);
+      padding: 45px 7%;
+      text-align: center;
+    }
+
+    .breadcrumb {
+      color: #71869b;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .page-banner h1 {
+      color: #12549b;
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .page-banner p {
+      color: #5c7085;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: auto;
+      padding: 40px 25px 65px;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 35px;
+      background: #e5f3ff;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .content-section {
+      background: white;
+      padding: 25px;
+      margin-bottom: 22px;
+      border-radius: 13px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+      border-left: 5px solid #1477cf;
+    }
+
+    .content-section h2 {
+      color: #12549b;
+      font-size: 22px;
+      margin-bottom: 13px;
+    }
+
+    .content-section p {
+      color: #52677d;
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    .content-section ul {
+      padding-left: 22px;
+      color: #52677d;
+    }
+
+    .content-section li {
+      margin-bottom: 8px;
+    }
+
+    .example-box {
+      background: #eaf5ff;
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 15px;
+    }
+
+    .example-box strong {
+      color: #12549b;
+    }
+
+    .summary {
+      background: #fff5d5;
+      border-left: 5px solid #f2bd27;
+      padding: 23px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+
+    .summary h2 {
+      color: #946900;
+      margin-bottom: 10px;
+    }
+
+    .summary p {
+      color: #65552b;
+    }
+
+    .navigation-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 35px;
+    }
+
+    .navigation-buttons a {
+      text-decoration: none;
+      background: #1477cf;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .navigation-buttons a:hover {
+      background: #0d5599;
+    }
+
+    footer {
+      background: #123d68;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 15px 5%;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      nav a {
+        padding: 13px 7%;
+        border-top: 1px solid #edf2f7;
+      }
+
+      .page-banner h1 {
+        font-size: 26px;
+      }
+
+      .hero-image {
+        height: 220px;
+      }
+
+      .content-section {
+        padding: 20px;
+      }
+
+      .content-section h2 {
+        font-size: 19px;
+      }
+
+      .navigation-buttons {
+        flex-direction: column;
+      }
+
+      .navigation-buttons a {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="logo">TKJ <span>SMART LEARNING</span></div>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <nav id="navbar">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#materi" class="active">Materi</a>
+      <a href="aktivitas.html">Aktivitas</a>
+      <a href="kuis.html">Kuis</a>
+      <a href="referensi.html">Referensi</a>
+    </nav>
+  </header>
+
+  <!-- JUDUL HALAMAN -->
+  <section class="page-banner">
+    <div class="breadcrumb">Beranda / Materi / Materi 1</div>
+    <h1>Konsep Dasar Jaringan Komputer</h1>
+    <p>Memahami pengertian, tujuan, manfaat, dan contoh jaringan komputer.</p>
+  </section>
+
+  <main class="container">
+
+    <!-- GAMBAR UTAMA -->
+    <img
+      src="images/jaringan.jpg"
+      alt="Ilustrasi komputer yang saling terhubung dalam jaringan"
+      class="hero-image"
+    >
+
+    <!-- A. PENGERTIAN -->
+    <section class="content-section">
+      <h2>A. Pengertian Jaringan Komputer</h2>
+
+      <p>
+        Jaringan komputer adalah hubungan antara dua atau lebih perangkat
+        komputer yang saling terhubung sehingga dapat berkomunikasi dan
+        bertukar informasi.
+      </p>
+
+      <p>
+        Melalui jaringan komputer, pengguna dapat berbagi data,
+        menggunakan perangkat secara bersama-sama, serta mengakses
+        layanan internet.
+      </p>
+
+      <p>
+        Hubungan antarperangkat dapat dilakukan menggunakan kabel
+        jaringan maupun teknologi nirkabel seperti Wi-Fi.
+      </p>
+    </section>
+
+    <!-- B. TUJUAN -->
+    <section class="content-section">
+      <h2>B. Tujuan Jaringan Komputer</h2>
+
+      <p>Jaringan komputer dibuat untuk mempermudah komunikasi dan penggunaan sumber daya. Beberapa tujuannya yaitu:</p>
+
+      <ul>
+        <li><strong>Berbagi data:</strong> memudahkan pengiriman dan penerimaan file antarperangkat.</li>
+        <li><strong>Berbagi perangkat:</strong> memungkinkan beberapa komputer menggunakan printer atau perangkat lain secara bersama.</li>
+        <li><strong>Mempermudah komunikasi:</strong> membantu pengguna bertukar informasi dengan cepat.</li>
+        <li><strong>Menghemat biaya:</strong> mengurangi kebutuhan perangkat dan sumber daya yang harus disediakan secara terpisah.</li>
+        <li><strong>Mendukung pekerjaan:</strong> membantu kegiatan belajar dan bekerja menjadi lebih efektif.</li>
+      </ul>
+    </section>
+
+    <!-- C. MANFAAT -->
+    <section class="content-section">
+      <h2>C. Manfaat Jaringan Komputer</h2>
+
+      <p>Dalam kehidupan sehari-hari, jaringan komputer memiliki berbagai manfaat, antara lain:</p>
+
+      <ul>
+        <li>Memudahkan berbagi file dan dokumen.</li>
+        <li>Memungkinkan penggunaan printer secara bersama.</li>
+        <li>Memudahkan akses internet dari beberapa perangkat.</li>
+        <li>Mendukung kerja sama dan pembelajaran secara online.</li>
+        <li>Mempercepat penyampaian informasi.</li>
+      </ul>
+    </section>
+
+    <!-- D. CONTOH -->
+    <section class="content-section">
+      <h2>D. Contoh Penerapan Jaringan Komputer</h2>
+
+      <p>
+        Salah satu contoh penerapan jaringan komputer dapat ditemukan
+        di laboratorium komputer sekolah.
+      </p>
+
+      <div class="example-box">
+        <strong>Contoh: Laboratorium Komputer Sekolah</strong>
+        <p>
+          Beberapa komputer siswa dihubungkan ke sebuah switch.
+          Seluruh komputer dapat saling terhubung dan menggunakan
+          koneksi internet yang sama melalui router.
+        </p>
+        <p>
+          Dengan jaringan tersebut, kegiatan belajar menjadi lebih
+          mudah karena siswa dapat mengakses internet dan berbagi
+          sumber daya yang tersedia.
+        </p>
+      </div>
+
+      <p style="margin-top:15px;">
+        Contoh lainnya adalah jaringan komputer di kantor, warnet,
+        rumah, dan lingkungan kampus.
+      </p>
+    </section>
+
+    <!-- RANGKUMAN -->
+    <section class="summary">
+      <h2>E. Rangkuman Materi</h2>
+
+      <p>
+        Jaringan komputer merupakan hubungan antara dua atau lebih
+        perangkat untuk saling berkomunikasi dan berbagi sumber daya.
+        Jaringan komputer bertujuan mempermudah pertukaran data,
+        komunikasi, dan penggunaan perangkat bersama. Penerapannya
+        dapat ditemukan di sekolah, rumah, kantor, dan berbagai
+        lingkungan lainnya.
+      </p>
+    </section>
+
+    <!-- NAVIGASI MATERI -->
+    <div class="navigation-buttons">
+      <a href="index.html#materi">← Kembali ke Daftar Materi</a>
+      <a href="materi2.html">Lanjut Materi 2 →</a>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 TKJ Smart Learning | Media Pembelajaran Jaringan Komputer</p>
+    <p>Belajar • Memahami • Mempraktikkan</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navbar").classList.toggle("show");
+    }
+
+    document.querySelectorAll("#navbar a").forEach(function(link) {
+      link.addEventListener("click", function() {
+        document.getElementById("navbar").classList.remove("show");
+      });
+    });
+  </script>
+
+</body>
+</html>
