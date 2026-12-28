@@ -1,475 +1,647 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TKJ Smart Learning | Beranda</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TKJ Smart Learning | Beranda</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f7fbff;
-      color: #24364b;
-      line-height: 1.6;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f8fd;
+  color: #24364b;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
 
-    /* NAVBAR */
-    header {
-      background: #ffffff;
-      padding: 15px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 3px 15px rgba(0,0,0,0.07);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
+/* NAVBAR */
+header {
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(12px);
+  padding: 16px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
 
-    .logo {
-      font-size: 21px;
-      font-weight: bold;
-      color: #1266b3;
-    }
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  color: #12549b;
+  letter-spacing: .3px;
+}
 
-    .logo span {
-      color: #f2b900;
-    }
+.logo span {
+  color: #e9ad00;
+}
 
-    nav {
-      display: flex;
-      gap: 25px;
-      align-items: center;
-    }
+nav {
+  display: flex;
+  gap: 27px;
+  align-items: center;
+}
 
-    nav a {
-      text-decoration: none;
-      color: #34495e;
-      font-weight: 600;
-      font-size: 14px;
-      transition: 0.3s;
-    }
+nav a {
+  text-decoration: none;
+  color: #34495e;
+  font-weight: 600;
+  font-size: 14px;
+  transition: .3s;
+  position: relative;
+}
 
-    nav a:hover,
-    nav a.active {
-      color: #1477cf;
-    }
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  bottom: -7px;
+  left: 0;
+  background: #e9ad00;
+  border-radius: 5px;
+  transition: .3s;
+}
 
-    .menu-toggle {
-      display: none;
-      border: none;
-      background: none;
-      font-size: 27px;
-      color: #1266b3;
-      cursor: pointer;
-    }
+nav a:hover,
+nav a.active {
+  color: #1477cf;
+}
 
-    /* HERO */
-    .hero {
-      min-height: 470px;
-      padding: 65px 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 35px;
-      background: linear-gradient(120deg, #e5f3ff, #ffffff);
-    }
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
 
-    .hero-content {
-      max-width: 570px;
-    }
+.menu-toggle {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 27px;
+  color: #1266b3;
+  cursor: pointer;
+}
 
-    .hero-label {
-      display: inline-block;
-      background: #fff1bd;
-      color: #946900;
-      padding: 7px 15px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: bold;
-      margin-bottom: 18px;
-    }
+/* HERO */
+.hero {
+  min-height: 540px;
+  padding: 75px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  background:
+    radial-gradient(circle at 85% 15%, #d2eaff 0, transparent 28%),
+    linear-gradient(120deg, #e8f4ff, #ffffff);
+  position: relative;
+  overflow: hidden;
+}
 
-    .hero h1 {
-      font-size: 43px;
-      line-height: 1.2;
-      color: #12549b;
-      margin-bottom: 20px;
-    }
+.hero-content {
+  max-width: 590px;
+  position: relative;
+  z-index: 2;
+  animation: fadeUp .8s ease;
+}
 
-    .hero h1 span {
-      color: #e9ad00;
-    }
+.hero-label {
+  display: inline-block;
+  background: #fff1bd;
+  color: #946900;
+  padding: 8px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
+}
 
-    .hero p {
-      color: #52677d;
-      margin-bottom: 25px;
-      font-size: 16px;
-    }
+.hero h1 {
+  font-size: 46px;
+  line-height: 1.2;
+  color: #12549b;
+  margin-bottom: 22px;
+  font-weight: 800;
+}
 
-    .hero-button {
-      display: inline-block;
-      background: #1477cf;
-      color: white;
-      text-decoration: none;
-      padding: 13px 25px;
-      border-radius: 8px;
-      font-weight: bold;
-      transition: 0.3s;
-    }
+.hero h1 span {
+  color: #e9ad00;
+}
 
-    .hero-button:hover {
-      background: #0d5599;
-      transform: translateY(-2px);
-    }
+.hero p {
+  color: #52677d;
+  margin-bottom: 30px;
+  font-size: 16px;
+}
 
-    .hero-image {
-      width: 43%;
-      max-width: 480px;
-      height: 310px;
-      object-fit: cover;
-      border-radius: 20px;
-      box-shadow: 0 12px 30px rgba(18,84,155,0.15);
-    }
+.hero-button {
+  display: inline-block;
+  background: linear-gradient(135deg, #1477cf, #12549b);
+  color: white;
+  text-decoration: none;
+  padding: 14px 27px;
+  border-radius: 10px;
+  font-weight: bold;
+  box-shadow: 0 8px 20px rgba(20,119,207,.22);
+  transition: .3s;
+}
 
-    /* INTRO */
-    .intro {
-      padding: 65px 7%;
-      text-align: center;
-      background: white;
-    }
+.hero-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(20,119,207,.3);
+}
 
-    .section-title {
-      color: #12549b;
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
+.hero-image {
+  width: 43%;
+  max-width: 490px;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 25px;
+  border: 7px solid white;
+  box-shadow: 0 18px 40px rgba(18,84,155,.17);
+  animation: fadeIn 1s ease;
+  transition: .4s;
+}
 
-    .section-description {
-      max-width: 720px;
-      margin: auto;
-      color: #66788a;
-    }
+.hero-image:hover {
+  transform: scale(1.025) rotate(1deg);
+}
 
-    /* MATERI */
-    .materi {
-      padding: 65px 7%;
-      background: #f3f9ff;
-    }
+/* INTRO */
+.intro {
+  padding: 75px 7%;
+  text-align: center;
+  background: white;
+}
 
-    .materi-heading {
-      text-align: center;
-      margin-bottom: 35px;
-    }
+.intro-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 18px;
+  border-radius: 18px;
+  background: #e8f4ff;
+  font-size: 30px;
+}
 
-    .materi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
-    }
+.section-title {
+  color: #12549b;
+  font-size: 30px;
+  margin-bottom: 12px;
+  font-weight: 800;
+}
 
-    .materi-card {
-      background: white;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-      transition: 0.3s;
-    }
+.section-description {
+  max-width: 720px;
+  margin: auto;
+  color: #66788a;
+}
 
-    .materi-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.10);
-    }
+/* MATERI */
+.materi {
+  padding: 75px 7%;
+  background: #f3f8ff;
+}
 
-    .materi-card img {
-      width: 100%;
-      height: 185px;
-      object-fit: cover;
-      background: #e5f3ff;
-    }
+.materi-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
 
-    .materi-info {
-      padding: 20px;
-    }
+.materi-heading .section-title {
+  margin-bottom: 10px;
+}
 
-    .materi-info h3 {
-      color: #12549b;
-      margin-bottom: 9px;
-      font-size: 18px;
-    }
+.materi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 27px;
+}
 
-    .materi-info p {
-      color: #687b8e;
-      font-size: 14px;
-      margin-bottom: 15px;
-    }
+.materi-card {
+  background: white;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 5px 22px rgba(0,0,0,.055);
+  transition: .35s ease;
+  border: 1px solid #edf2f8;
+}
 
-    .materi-info a {
-      display: inline-block;
-      color: #1477cf;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 14px;
-    }
+.materi-card:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 15px 32px rgba(18,84,155,.13);
+  border-color: #c9e3fa;
+}
 
-    .materi-info a:hover {
-      color: #e0a500;
-    }
+.image-wrap {
+  height: 195px;
+  overflow: hidden;
+  position: relative;
+  background: #e5f3ff;
+}
 
-    /* CTA */
-    .cta {
-      margin: 55px 7%;
-      padding: 40px 25px;
-      text-align: center;
-      background: #176fbd;
-      border-radius: 18px;
-      color: white;
-    }
+.image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
 
-    .cta h2 {
-      font-size: 27px;
-      margin-bottom: 10px;
-    }
+.materi-card:hover .image-wrap img {
+  transform: scale(1.08);
+}
 
-    .cta p {
-      margin-bottom: 20px;
-      color: #e5f3ff;
-    }
+.materi-number {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #ffffffed;
+  color: #12549b;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
 
-    .cta a {
-      display: inline-block;
-      padding: 11px 23px;
-      border-radius: 7px;
-      background: #ffd44d;
-      color: #26384a;
-      text-decoration: none;
-      font-weight: bold;
-    }
+.materi-info {
+  padding: 23px;
+}
 
-    /* FOOTER */
-    footer {
-      background: #123d68;
-      color: white;
-      text-align: center;
-      padding: 25px 7%;
-      font-size: 13px;
-    }
+.materi-info h3 {
+  color: #12549b;
+  margin-bottom: 10px;
+  font-size: 18px;
+  line-height: 1.4;
+}
 
-    /* RESPONSIVE */
-    @media (max-width: 900px) {
-      .materi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+.materi-info p {
+  color: #687b8e;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
 
-      .hero h1 {
-        font-size: 35px;
-      }
-    }
+.materi-info a {
+  display: inline-block;
+  color: #1477cf;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+  transition: .3s;
+}
 
-    @media (max-width: 650px) {
-      header {
-        padding: 15px 5%;
-      }
+.materi-info a:hover {
+  color: #e0a500;
+  transform: translateX(4px);
+}
 
-      .menu-toggle {
-        display: block;
-      }
+/* CTA */
+.cta {
+  margin: 65px 7%;
+  padding: 55px 25px;
+  text-align: center;
+  background:
+    radial-gradient(circle at top right, #388bd0, transparent 40%),
+    linear-gradient(120deg, #123d68, #176fbd);
+  border-radius: 22px;
+  color: white;
+  box-shadow: 0 15px 35px rgba(18,84,155,.15);
+}
 
-      nav {
-        display: none;
-        position: absolute;
-        top: 65px;
-        left: 0;
-        width: 100%;
-        background: white;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        box-shadow: 0 8px 15px rgba(0,0,0,0.08);
-      }
+.cta h2 {
+  font-size: 29px;
+  margin-bottom: 12px;
+}
 
-      nav.show {
-        display: flex;
-      }
+.cta p {
+  margin-bottom: 25px;
+  color: #e5f3ff;
+}
 
-      nav a {
-        padding: 13px 7%;
-        border-top: 1px solid #edf2f7;
-      }
+.cta a {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 9px;
+  background: #ffd44d;
+  color: #26384a;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .3s;
+}
 
-      .hero {
-        flex-direction: column;
-        text-align: center;
-        padding: 50px 6%;
-      }
+.cta a:hover {
+  background: white;
+  transform: translateY(-3px);
+}
 
-      .hero h1 {
-        font-size: 32px;
-      }
+/* FOOTER */
+footer {
+  background: #102f50;
+  color: white;
+  text-align: center;
+  padding: 30px 7%;
+  font-size: 13px;
+}
 
-      .hero-image {
-        width: 100%;
-        height: 230px;
-      }
+footer p:first-child {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
 
-      .materi-grid {
-        grid-template-columns: 1fr;
-      }
+footer p:last-child {
+  color: #c5d8ed;
+}
 
-      .section-title {
-        font-size: 25px;
-      }
+/* ANIMASI */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-      .cta {
-        margin: 35px 5%;
-      }
-    }
-  </style>
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .materi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero h1 {
+    font-size: 37px;
+  }
+}
+
+@media (max-width: 650px) {
+  header {
+    padding: 15px 5%;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    box-shadow: 0 8px 15px rgba(0,0,0,.08);
+  }
+
+  nav.show {
+    display: flex;
+  }
+
+  nav a {
+    padding: 14px 7%;
+    border-top: 1px solid #edf2f7;
+  }
+
+  nav a::after {
+    display: none;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 55px 6%;
+    gap: 35px;
+  }
+
+  .hero h1 {
+    font-size: 33px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: 240px;
+  }
+
+  .intro {
+    padding: 55px 7%;
+  }
+
+  .materi {
+    padding: 55px 6%;
+  }
+
+  .materi-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .section-title {
+    font-size: 25px;
+  }
+
+  .cta {
+    margin: 40px 5%;
+    padding: 40px 20px;
+  }
+
+  .cta h2 {
+    font-size: 24px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- NAVBAR -->
-  <header>
-    <div class="logo">TKJ <span>SMART LEARNING</span></div>
+<!-- NAVBAR -->
+<header>
+  <div class="logo">TKJ <span>SMART LEARNING</span></div>
 
-    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Buka menu">☰</button>
 
-    <nav id="navbar">
-      <a href="index.html" class="active">Beranda</a>
-      <a href="#materi">Materi</a>
-      <a href="aktivitas.html">Aktivitas</a>
-      <a href="kuis.html">Kuis</a>
-      <a href="referensi.html">Referensi</a>
-    </nav>
-  </header>
+  <nav id="navbar">
+    <a href="index.html" class="active">Beranda</a>
+    <a href="#materi">Materi</a>
+    <a href="aktivitas.html">Aktivitas</a>
+    <a href="kuis.html">Kuis</a>
+    <a href="referensi.html">Referensi</a>
+  </nav>
+</header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-content">
-      <span class="hero-label">MEDIA PEMBELAJARAN TKJ KELAS X</span>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-label">MEDIA PEMBELAJARAN TKJ KELAS X</span>
 
-      <h1>Belajar Jaringan Komputer dengan Cara yang <span>Menarik!</span></h1>
+    <h1>Belajar Jaringan Komputer dengan Cara yang <span>Menarik!</span></h1>
 
-      <p>
-        Selamat datang di TKJ Smart Learning. Pelajari dasar-dasar
-        jaringan komputer mulai dari konsep, jenis jaringan, topologi,
-        perangkat, hingga penerapannya dalam kehidupan sehari-hari.
-      </p>
-
-      <a href="#materi" class="hero-button">Mulai Belajar →</a>
-    </div>
-
-    <img
-      src="jaringan.jpg"
-      alt="Ilustrasi jaringan komputer"
-      class="hero-image"
-    >
-  </section>
-
-  <!-- INTRO -->
-  <section class="intro">
-    <h2 class="section-title">Selamat Datang di TKJ Smart Learning</h2>
-
-    <p class="section-description">
-      Website pembelajaran interaktif yang dirancang untuk membantu
-      siswa SMK kelas X memahami dasar-dasar jaringan komputer.
-      Materi disajikan secara bertahap dengan bahasa yang mudah dipahami
-      dan dilengkapi aktivitas serta evaluasi pembelajaran.
+    <p>
+      Selamat datang di TKJ Smart Learning. Pelajari dasar-dasar
+      jaringan komputer mulai dari konsep, jenis jaringan, topologi,
+      perangkat, hingga penerapannya dalam kehidupan sehari-hari.
     </p>
-  </section>
 
-  <!-- DAFTAR MATERI -->
-  <section class="materi" id="materi">
-    <div class="materi-heading">
-      <h2 class="section-title">Materi Pembelajaran</h2>
-      <p class="section-description">
-        Pilih materi yang ingin kamu pelajari dan pahami dasar jaringan komputer.
-      </p>
-    </div>
+    <a href="#materi" class="hero-button">Mulai Belajar →</a>
+  </div>
 
-    <div class="materi-grid">
+  <img
+    src="jaringan.jpg"
+    alt="Ilustrasi jaringan komputer"
+    class="hero-image"
+  >
+</section>
 
-      <div class="materi-card">
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro-icon">💻</div>
+
+  <h2 class="section-title">Selamat Datang di TKJ Smart Learning</h2>
+
+  <p class="section-description">
+    Website pembelajaran interaktif yang dirancang untuk membantu
+    siswa SMK kelas X memahami dasar-dasar jaringan komputer.
+    Materi disajikan secara bertahap dengan bahasa yang mudah dipahami
+    dan dilengkapi aktivitas serta evaluasi pembelajaran.
+  </p>
+</section>
+
+<!-- DAFTAR MATERI -->
+<section class="materi" id="materi">
+  <div class="materi-heading">
+    <h2 class="section-title">Materi Pembelajaran</h2>
+    <p class="section-description">
+      Pilih materi yang ingin kamu pelajari dan pahami dasar jaringan komputer.
+    </p>
+  </div>
+
+  <div class="materi-grid">
+
+    <div class="materi-card">
+      <div class="image-wrap">
         <img src="komputer.jpg" alt="Konsep dasar jaringan komputer">
-        <div class="materi-info">
-          <h3>1. Konsep Dasar Jaringan</h3>
-          <p>Mengenal pengertian, tujuan, manfaat, dan contoh jaringan komputer.</p>
-          <a href="materi1.html">Pelajari Materi →</a>
-        </div>
+        <span class="materi-number">MATERI 01</span>
       </div>
-
-      <div class="materi-card">
-        <img src="infografis.jpg" alt="Jenis jaringan komputer">
-        <div class="materi-info">
-          <h3>2. Jenis-Jenis Jaringan</h3>
-          <p>Memahami PAN, LAN, MAN, dan WAN berdasarkan jangkauannya.</p>
-          <a href="materi2.html">Pelajari Materi →</a>
-        </div>
+      <div class="materi-info">
+        <h3>1. Konsep Dasar Jaringan</h3>
+        <p>Mengenal pengertian, tujuan, manfaat, dan contoh jaringan komputer.</p>
+        <a href="materi1.html">Pelajari Materi →</a>
       </div>
-
-      <div class="materi-card">
-        <img src="topologi.jpg" alt="Topologi jaringan komputer">
-        <div class="materi-info">
-          <h3>3. Topologi Jaringan</h3>
-          <p>Mengenal berbagai bentuk hubungan antar perangkat dalam jaringan.</p>
-          <a href="materi3.html">Pelajari Materi →</a>
-        </div>
-      </div>
-
-      <div class="materi-card">
-        <img src="perangkat.jpg" alt="Perangkat jaringan komputer">
-        <div class="materi-info">
-          <h3>4. Perangkat Jaringan</h3>
-          <p>Mempelajari fungsi NIC, hub, switch, router, modem, dan access point.</p>
-          <a href="materi4.html">Pelajari Materi →</a>
-        </div>
-      </div>
-
-      <div class="materi-card">
-        <img src="orang.jpg" alt="Penerapan jaringan komputer">
-        <div class="materi-info">
-          <h3>5. Penerapan dan Permasalahan</h3>
-          <p>Mengenal penerapan jaringan serta cara mengidentifikasi gangguan.</p>
-          <a href="materi5.html">Pelajari Materi →</a>
-        </div>
-      </div>
-
     </div>
-  </section>
 
-  <!-- AJAKAN BELAJAR -->
-  <section class="cta">
-    <h2>Siap Menguji Pemahamanmu?</h2>
-    <p>Setelah mempelajari materi, kerjakan aktivitas dan kuis untuk mengukur pemahamanmu.</p>
-    <a href="kuis.html">Mulai Kuis Sekarang →</a>
-  </section>
+    <div class="materi-card">
+      <div class="image-wrap">
+        <img src="infografis.jpg" alt="Jenis jaringan komputer">
+        <span class="materi-number">MATERI 02</span>
+      </div>
+      <div class="materi-info">
+        <h3>2. Jenis-Jenis Jaringan</h3>
+        <p>Memahami PAN, LAN, MAN, dan WAN berdasarkan jangkauannya.</p>
+        <a href="materi2.html">Pelajari Materi →</a>
+      </div>
+    </div>
 
-  <!-- FOOTER -->
-  <footer>
-    <p>© 2026 TKJ Smart Learning | Media Pembelajaran Jaringan Komputer</p>
-    <p>Belajar • Memahami • Mempraktikkan</p>
-  </footer>
+    <div class="materi-card">
+      <div class="image-wrap">
+        <img src="topologi.jpg" alt="Topologi jaringan komputer">
+        <span class="materi-number">MATERI 03</span>
+      </div>
+      <div class="materi-info">
+        <h3>3. Topologi Jaringan</h3>
+        <p>Mengenal berbagai bentuk hubungan antar perangkat dalam jaringan.</p>
+        <a href="materi3.html">Pelajari Materi →</a>
+      </div>
+    </div>
 
-  <script>
-    function toggleMenu() {
-      document.getElementById("navbar").classList.toggle("show");
-    }
+    <div class="materi-card">
+      <div class="image-wrap">
+        <img src="perangkat.jpg" alt="Perangkat jaringan komputer">
+        <span class="materi-number">MATERI 04</span>
+      </div>
+      <div class="materi-info">
+        <h3>4. Perangkat Jaringan</h3>
+        <p>Mempelajari fungsi NIC, hub, switch, router, modem, dan access point.</p>
+        <a href="materi4.html">Pelajari Materi →</a>
+      </div>
+    </div>
 
-    // Tutup menu setelah memilih halaman
-    document.querySelectorAll("#navbar a").forEach(function(link) {
-      link.addEventListener("click", function() {
-        document.getElementById("navbar").classList.remove("show");
-      });
-    });
-  </script>
+    <div class="materi-card">
+      <div class="image-wrap">
+        <img src="orang.jpg" alt="Penerapan jaringan komputer">
+        <span class="materi-number">MATERI 05</span>
+      </div>
+      <div class="materi-info">
+        <h3>5. Penerapan dan Permasalahan</h3>
+        <p>Mengenal penerapan jaringan serta cara mengidentifikasi gangguan.</p>
+        <a href="materi5.html">Pelajari Materi →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AJAKAN BELAJAR -->
+<section class="cta">
+  <h2>Siap Menguji Pemahamanmu?</h2>
+  <p>
+    Setelah mempelajari materi, kerjakan aktivitas dan kuis
+    untuk mengukur pemahamanmu.
+  </p>
+  <a href="kuis.html">Mulai Kuis Sekarang →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 TKJ Smart Learning | Media Pembelajaran Jaringan Komputer</p>
+  <p>Belajar • Memahami • Mempraktikkan</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navbar").classList.toggle("show");
+}
+
+// Tutup menu setelah memilih halaman
+document.querySelectorAll("#navbar a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    document.getElementById("navbar").classList.remove("show");
+  });
+});
+</script>
 
 </body>
 </html>
