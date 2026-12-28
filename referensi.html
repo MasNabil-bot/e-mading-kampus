@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis | TKJ SMART LEARNING</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f8fc;
+  color: #263449;
+  line-height: 1.6;
+}
+
+header {
+  background: white;
+  padding: 18px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 8px #00000010;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  color: #174a83;
+}
+
+.logo span {
+  color: #f2bd35;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: #263449;
+  font-weight: 600;
+}
+
+nav a:hover,
+nav a.active {
+  color: #1762a5;
+}
+
+.banner {
+  background: linear-gradient(120deg, #174a83, #2879b9);
+  color: white;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.banner h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.container {
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.info {
+  background: #fff5d8;
+  border-left: 5px solid #f2bd35;
+  padding: 18px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+}
+
+.question {
+  background: white;
+  padding: 22px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #0000000d;
+}
+
+.question h3 {
+  margin-bottom: 14px;
+  color: #174a83;
+  font-size: 17px;
+}
+
+.option {
+  display: block;
+  padding: 9px 12px;
+  margin: 7px 0;
+  background: #f4f8fc;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: #e5f0fa;
+}
+
+.option input {
+  margin-right: 9px;
+}
+
+button {
+  background: #174a83;
+  color: white;
+  border: none;
+  padding: 13px 23px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #0f355f;
+}
+
+.result {
+  display: none;
+  background: white;
+  padding: 25px;
+  margin-top: 25px;
+  border-radius: 10px;
+  text-align: center;
+  border: 2px solid #f2bd35;
+}
+
+.result h2 {
+  color: #174a83;
+  margin-bottom: 10px;
+}
+
+.result .score {
+  font-size: 38px;
+  font-weight: bold;
+  color: #174a83;
+  margin: 10px;
+}
+
+footer {
+  margin-top: 50px;
+  padding: 22px;
+  background: #15365d;
+  color: white;
+  text-align: center;
+}
+
+@media(max-width: 650px) {
+  header {
+    gap: 15px;
+  }
+  nav {
+    gap: 12px;
+  }
+  .banner h1 {
+    font-size: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">TKJ SMART <span>LEARNING</span></div>
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="materi1.html">Materi</a>
+    <a href="aktivitas.html">Aktivitas</a>
+    <a href="kuis.html" class="active">Kuis</a>
+    <a href="referensi.html">Referensi</a>
+  </nav>
+</header>
+
+<section class="banner">
+  <h1>Kuis Pembelajaran</h1>
+  <p>Uji pemahamanmu tentang jaringan komputer</p>
+</section>
+
+<main class="container">
+
+  <div class="info">
+    <h3>Petunjuk Pengerjaan</h3>
+    <p>1. Bacalah setiap soal dengan teliti.</p>
+    <p>2. Pilih satu jawaban yang paling tepat.</p>
+    <p>3. Kuis terdiri dari 10 soal pilihan ganda.</p>
+    <p>4. Setiap jawaban benar mendapatkan nilai 10.</p>
+    <p>5. Klik tombol selesai untuk melihat hasil nilai.</p>
+  </div>
+
+  <form id="quizForm">
+
+    <div class="question">
+      <h3>1. Apa yang dimaksud dengan jaringan komputer?</h3>
+      <label class="option"><input type="radio" name="q1" value="A"> A. Kumpulan perangkat yang bekerja sendiri-sendiri</label>
+      <label class="option"><input type="radio" name="q1" value="B"> B. Dua atau lebih perangkat yang saling terhubung untuk berbagi informasi</label>
+      <label class="option"><input type="radio" name="q1" value="C"> C. Perangkat untuk mencetak dokumen</label>
+      <label class="option"><input type="radio" name="q1" value="D"> D. Program untuk mengolah gambar</label>
+    </div>
+
+    <div class="question">
+      <h3>2. Jaringan komputer yang memiliki jangkauan paling luas adalah?</h3>
+      <label class="option"><input type="radio" name="q2" value="A"> A. PAN</label>
+      <label class="option"><input type="radio" name="q2" value="B"> B. LAN</label>
+      <label class="option"><input type="radio" name="q2" value="C"> C. WAN</label>
+      <label class="option"><input type="radio" name="q2" value="D"> D. MAN</label>
+    </div>
+
+    <div class="question">
+      <h3>3. Jaringan yang biasa digunakan untuk menghubungkan komputer di laboratorium sekolah adalah?</h3>
+      <label class="option"><input type="radio" name="q3" value="A"> A. LAN</label>
+      <label class="option"><input type="radio" name="q3" value="B"> B. WAN</label>
+      <label class="option"><input type="radio" name="q3" value="C"> C. MAN</label>
+      <label class="option"><input type="radio" name="q3" value="D"> D. Internet global</label>
+    </div>
+
+    <div class="question">
+      <h3>4. Pada topologi star, seluruh perangkat terhubung melalui?</h3>
+      <label class="option"><input type="radio" name="q4" value="A"> A. Kabel utama</label>
+      <label class="option"><input type="radio" name="q4" value="B"> B. Perangkat komputer lain</label>
+      <label class="option"><input type="radio" name="q4" value="C"> C. Koneksi melingkar</label>
+      <label class="option"><input type="radio" name="q4" value="D"> D. Perangkat pusat seperti switch</label>
+    </div>
+
+    <div class="question">
+      <h3>5. Salah satu kelemahan topologi bus adalah?</h3>
+      <label class="option"><input type="radio" name="q5" value="A"> A. Membutuhkan banyak perangkat pusat</label>
+      <label class="option"><input type="radio" name="q5" value="B"> B. Gangguan pada kabel utama dapat mengganggu jaringan</label>
+      <label class="option"><input type="radio" name="q5" value="C"> C. Tidak dapat menghubungkan komputer</label>
+      <label class="option"><input type="radio" name="q5" value="D"> D. Selalu membutuhkan koneksi internet</label>
+    </div>
+
+    <div class="question">
+      <h3>6. Perangkat jaringan yang berfungsi menghubungkan beberapa jaringan berbeda adalah?</h3>
+      <label class="option"><input type="radio" name="q6" value="A"> A. Hub</label>
+      <label class="option"><input type="radio" name="q6" value="B"> B. NIC</label>
+      <label class="option"><input type="radio" name="q6" value="C"> C. Router</label>
+      <label class="option"><input type="radio" name="q6" value="D"> D. Kabel UTP</label>
+    </div>
+
+    <div class="question">
+      <h3>7. Perangkat yang digunakan untuk menyediakan koneksi jaringan nirkabel atau WiFi adalah?</h3>
+      <label class="option"><input type="radio" name="q7" value="A"> A. Access Point</label>
+      <label class="option"><input type="radio" name="q7" value="B"> B. Printer</label>
+      <label class="option"><input type="radio" name="q7" value="C"> C. Scanner</label>
+      <label class="option"><input type="radio" name="q7" value="D"> D. Keyboard</label>
+    </div>
+
+    <div class="question">
+      <h3>8. Apa fungsi utama switch dalam jaringan LAN?</h3>
+      <label class="option"><input type="radio" name="q8" value="A"> A. Mengubah sinyal digital menjadi analog</label>
+      <label class="option"><input type="radio" name="q8" value="B"> B. Menghubungkan perangkat dan meneruskan data berdasarkan alamat MAC</label>
+      <label class="option"><input type="radio" name="q8" value="C"> C. Menyimpan seluruh data komputer</label>
+      <label class="option"><input type="radio" name="q8" value="D"> D. Menghasilkan koneksi listrik</label>
+    </div>
+
+    <div class="question">
+      <h3>9. Jika komputer tidak dapat terhubung ke jaringan, langkah awal yang tepat adalah?</h3>
+      <label class="option"><input type="radio" name="q9" value="A"> A. Langsung mengganti komputer</label>
+      <label class="option"><input type="radio" name="q9" value="B"> B. Menghapus semua data komputer</label>
+      <label class="option"><input type="radio" name="q9" value="C"> C. Memeriksa kabel dan konektor jaringan</label>
+      <label class="option"><input type="radio" name="q9" value="D"> D. Menginstal ulang sistem operasi</label>
+    </div>
+
+    <div class="question">
+      <h3>10. Di laboratorium sekolah, komputer dapat saling terhubung tetapi tidak bisa mengakses internet. Hal yang perlu diperiksa adalah?</h3>
+      <label class="option"><input type="radio" name="q10" value="A"> A. Warna monitor komputer</label>
+      <label class="option"><input type="radio" name="q10" value="B"> B. Koneksi router dan konfigurasi jaringan internet</label>
+      <label class="option"><input type="radio" name="q10" value="C"> C. Ukuran meja komputer</label>
+      <label class="option"><input type="radio" name="q10" value="D"> D. Jenis keyboard yang digunakan</label>
+    </div>
+
+    <button type="button" onclick="checkQuiz()">Selesai dan Lihat Nilai</button>
+
+  </form>
+
+  <div class="result" id="result">
+    <h2>Hasil Kuis</h2>
+    <p>Jawaban benar:</p>
+    <div class="score" id="score">0</div>
+    <p id="correctText"></p>
+    <p id="message"></p>
+    <br>
+    <button onclick="location.reload()">Ulangi Kuis</button>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 TKJ SMART LEARNING | Media Pembelajaran Jaringan Komputer</p>
+</footer>
+
+<script>
+function checkQuiz() {
+  const answers = {
+    q1: "B",
+    q2: "C",
+    q3: "A",
+    q4: "D",
+    q5: "B",
+    q6: "C",
+    q7: "A",
+    q8: "B",
+    q9: "C",
+    q10: "B"
+  };
+
+  let correct = 0;
+  let unanswered = [];
+
+  for (let i = 1; i <= 10; i++) {
+    const selected = document.querySelector(
+      'input[name="q' + i + '"]:checked'
+    );
+
+    if (!selected) {
+      unanswered.push(i);
+    } else if (selected.value === answers["q" + i]) {
+      correct++;
+    }
+  }
+
+  if (unanswered.length > 0) {
+    alert("Masih ada " + unanswered.length + " soal yang belum dijawab.");
+    return;
+  }
+
+  const score = correct * 10;
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("correctText").textContent =
+    correct + " dari 10 soal dijawab dengan benar.";
+
+  let message = "";
+
+  if (score >= 80) {
+    message = "Bagus! Kamu sudah memahami materi jaringan komputer.";
+  } else if (score >= 60) {
+    message = "Cukup baik. Pelajari kembali materi yang belum dipahami.";
+  } else {
+    message = "Tetap semangat! Coba pelajari kembali materi 1 sampai 5.";
+  }
+
+  document.getElementById("message").textContent = message;
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("result").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+</script>
+
+</body>
+</html>
