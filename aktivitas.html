@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aktivitas Pembelajaran | TKJ Smart Learning</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7fbff;
+  color: #26384a;
+  line-height: 1.7;
+}
+
+header {
+  background: white;
+  padding: 15px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1266b3;
+}
+
+.logo span {
+  color: #e9ad00;
+}
+
+nav {
+  display: flex;
+  gap: 23px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #34495e;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover,
+nav a.active {
+  color: #1477cf;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #1266b3;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.page-banner {
+  background: linear-gradient(120deg, #dcefff, #f5faff);
+  padding: 45px 7%;
+  text-align: center;
+}
+
+.breadcrumb {
+  color: #71869b;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.page-banner h1 {
+  color: #12549b;
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.page-banner p {
+  color: #5c7085;
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 40px 25px 65px;
+}
+
+.intro {
+  background: white;
+  padding: 25px;
+  border-radius: 13px;
+  border-left: 5px solid #1477cf;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+  margin-bottom: 25px;
+}
+
+.intro h2 {
+  color: #12549b;
+  margin-bottom: 10px;
+}
+
+.intro p {
+  color: #52677d;
+}
+
+.activity-card {
+  background: white;
+  padding: 25px;
+  margin-bottom: 22px;
+  border-radius: 13px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+  border-left: 5px solid #1477cf;
+}
+
+.activity-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 15px;
+}
+
+.activity-number {
+  width: 40px;
+  height: 40px;
+  background: #e5f2ff;
+  color: #1477cf;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.activity-heading h2 {
+  color: #12549b;
+  font-size: 20px;
+}
+
+.activity-card p {
+  color: #52677d;
+  margin-bottom: 12px;
+}
+
+.activity-card ol,
+.activity-card ul {
+  padding-left: 23px;
+  color: #52677d;
+}
+
+.activity-card li {
+  margin-bottom: 9px;
+}
+
+.question {
+  background: #f5faff;
+  border: 1px solid #e1edf8;
+  padding: 16px;
+  border-radius: 10px;
+  margin-top: 13px;
+}
+
+.question strong {
+  color: #12549b;
+}
+
+.answer-space {
+  margin-top: 12px;
+}
+
+.answer-space textarea {
+  width: 100%;
+  min-height: 85px;
+  padding: 12px;
+  border: 1px solid #d3e1ed;
+  border-radius: 8px;
+  resize: vertical;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+
+.answer-space textarea:focus {
+  border-color: #1477cf;
+  box-shadow: 0 0 0 3px rgba(20,119,207,.1);
+}
+
+.example-box {
+  background: #eaf5ff;
+  padding: 17px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+.example-box strong {
+  color: #12549b;
+}
+
+.reflection {
+  background: #fff5d5;
+  border-left: 5px solid #f2bd27;
+  padding: 23px;
+  border-radius: 12px;
+  margin-top: 25px;
+}
+
+.reflection h2 {
+  color: #946900;
+  margin-bottom: 10px;
+}
+
+.reflection p {
+  color: #65552b;
+}
+
+.button-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.action-button {
+  border: none;
+  background: #1477cf;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.action-button:hover {
+  background: #0d5599;
+}
+
+.reset-button {
+  background: #e9f2fa;
+  color: #12549b;
+}
+
+.reset-button:hover {
+  background: #d7eafa;
+}
+
+.navigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.navigation-buttons a {
+  text-decoration: none;
+  background: #1477cf;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.navigation-buttons a:hover {
+  background: #0d5599;
+}
+
+footer {
+  background: #123d68;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  header {
+    padding: 15px 5%;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  nav.show {
+    display: flex;
+  }
+
+  nav a {
+    padding: 13px 7%;
+    border-top: 1px solid #edf2f7;
+  }
+
+  .page-banner h1 {
+    font-size: 26px;
+  }
+
+  .activity-card {
+    padding: 20px;
+  }
+
+  .activity-heading h2 {
+    font-size: 18px;
+  }
+
+  .navigation-buttons {
+    flex-direction: column;
+  }
+
+  .navigation-buttons a {
+    text-align: center;
+  }
+}
+
+@media print {
+  header, footer, .button-area, .navigation-buttons {
+    display: none;
+  }
+
+  body {
+    background: white;
+  }
+
+  .container {
+    padding: 15px;
+  }
+
+  .activity-card {
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <div class="logo">TKJ <span>SMART LEARNING</span></div>
+
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+  <nav id="navbar">
+    <a href="index.html">Beranda</a>
+    <a href="index.html#materi">Materi</a>
+    <a href="aktivitas.html" class="active">Aktivitas</a>
+    <a href="kuis.html">Kuis</a>
+    <a href="referensi.html">Referensi</a>
+  </nav>
+</header>
+
+<!-- JUDUL -->
+<section class="page-banner">
+  <div class="breadcrumb">Beranda / Aktivitas Pembelajaran</div>
+  <h1>Aktivitas Pembelajaran</h1>
+  <p>Latihan memahami dan menerapkan konsep dasar jaringan komputer.</p>
+</section>
+
+<main class="container">
+
+  <section class="intro">
+    <h2>Petunjuk Aktivitas</h2>
+    <p>
+      Setelah mempelajari Materi 1 sampai Materi 5, kerjakan
+      kegiatan berikut untuk mengukur pemahamanmu mengenai
+      jaringan komputer. Bacalah setiap instruksi dan tuliskan
+      jawaban pada kolom yang telah disediakan.
+    </p>
+  </section>
+
+  <!-- AKTIVITAS 1 -->
+  <section class="activity-card">
+    <div class="activity-heading">
+      <div class="activity-number">01</div>
+      <h2>Memahami Konsep Jaringan Komputer</h2>
+    </div>
+
+    <p>
+      Jawablah pertanyaan berikut berdasarkan pemahamanmu
+      tentang konsep dasar jaringan komputer.
+    </p>
+
+    <div class="question">
+      <strong>Pertanyaan:</strong>
+      <ol>
+        <li>Jelaskan pengertian jaringan komputer dengan bahasamu sendiri.</li>
+        <li>Sebutkan tiga manfaat jaringan komputer.</li>
+        <li>Berikan dua contoh penggunaan jaringan komputer dalam kehidupan sehari-hari.</li>
+      </ol>
+    </div>
+
+    <div class="answer-space">
+      <textarea placeholder="Tuliskan jawaban Aktivitas 1 di sini..."></textarea>
+    </div>
+  </section>
+
+  <!-- AKTIVITAS 2 -->
+  <section class="activity-card">
+    <div class="activity-heading">
+      <div class="activity-number">02</div>
+      <h2>Mengidentifikasi Jenis Jaringan</h2>
+    </div>
+
+    <p>
+      Perhatikan beberapa contoh penggunaan jaringan berikut.
+      Tentukan jenis jaringan yang tepat berdasarkan jangkauannya.
+    </p>
+
+    <div class="question">
+      <ol>
+        <li>Smartphone terhubung dengan laptop menggunakan Bluetooth.</li>
+        <li>Komputer-komputer di laboratorium sekolah saling terhubung.</li>
+        <li>Jaringan yang menghubungkan beberapa kantor dalam satu kota.</li>
+        <li>Jaringan yang menghubungkan berbagai negara melalui internet.</li>
+      </ol>
+    </div>
+
+    <div class="answer-space">
+      <textarea placeholder="Tuliskan jenis jaringan untuk setiap contoh di sini..."></textarea>
+    </div>
+  </section>
+
+  <!-- AKTIVITAS 3 -->
+  <section class="activity-card">
+    <div class="activity-heading">
+      <div class="activity-number">03</div>
+      <h2>Mengenali Topologi Jaringan</h2>
+    </div>
+
+    <p>
+      Perhatikan ilustrasi topologi jaringan yang telah dipelajari
+      pada Materi 3, kemudian jawab pertanyaan berikut.
+    </p>
+
+    <div class="question">
+      <ol>
+        <li>Sebutkan nama topologi jaringan yang kamu ketahui.</li>
+        <li>Jelaskan bagaimana hubungan antarperangkat pada topologi tersebut.</li>
+        <li>Sebutkan satu kelebihan dan satu kekurangan dari topologi tersebut.</li>
+      </ol>
+    </div>
+
+    <div class="answer-space">
+      <textarea placeholder="Tuliskan jawaban Aktivitas 3 di sini..."></textarea>
+    </div>
+  </section>
+
+  <!-- AKTIVITAS 4 -->
+  <section class="activity-card">
+    <div class="activity-heading">
+      <div class="activity-number">04</div>
+      <h2>Analisis Permasalahan Jaringan</h2>
+    </div>
+
+    <p>
+      Bacalah studi kasus berikut dan berikan solusi berdasarkan
+      materi yang telah dipelajari.
+    </p>
+
+    <div class="example-box">
+      <strong>Studi Kasus Laboratorium Komputer</strong>
+      <p>
+        Sebuah laboratorium komputer memiliki beberapa komputer
+        yang terhubung menggunakan switch. Semua komputer dapat
+        saling berkomunikasi dalam jaringan lokal, tetapi tidak
+        dapat mengakses internet.
+      </p>
+    </div>
+
+    <div class="question">
+      <strong>Pertanyaan analisis:</strong>
+      <ol>
+        <li>Apa kemungkinan penyebab permasalahan tersebut?</li>
+        <li>Perangkat jaringan apa saja yang perlu diperiksa?</li>
+        <li>Bagaimana langkah-langkah untuk menemukan penyebab gangguan?</li>
+        <li>Mengapa pemeriksaan sebaiknya dilakukan secara bertahap?</li>
+      </ol>
+    </div>
+
+    <div class="answer-space">
+      <textarea placeholder="Tuliskan hasil analisis dan solusi di sini..."></textarea>
+    </div>
+  </section>
+
+  <!-- AKTIVITAS 5 -->
+  <section class="reflection">
+    <div class="activity-heading">
+      <div class="activity-number">05</div>
+      <h2>Refleksi Pembelajaran</h2>
+    </div>
+
+    <p>
+      Setelah menyelesaikan seluruh materi dan aktivitas,
+      ceritakan pengalaman belajarmu dengan menjawab pertanyaan berikut.
+    </p>
+
+    <div class="question">
+      <ol>
+        <li>Materi apa yang paling mudah kamu pahami?</li>
+        <li>Materi apa yang menurutmu paling sulit?</li>
+        <li>Pengetahuan baru apa yang kamu dapatkan?</li>
+        <li>Hal apa yang ingin kamu pelajari lebih lanjut tentang jaringan komputer?</li>
+      </ol>
+    </div>
+
+    <div class="answer-space">
+      <textarea placeholder="Tuliskan refleksi pembelajaranmu di sini..."></textarea>
+    </div>
+  </section>
+
+  <div class="button-area">
+    <button class="action-button" onclick="window.print()">
+      🖨 Cetak Aktivitas
+    </button>
+
+    <button class="action-button reset-button" onclick="resetAnswers()">
+      ↻ Hapus Semua Jawaban
+    </button>
+  </div>
+
+  <div class="navigation-buttons">
+    <a href="materi5.html">← Kembali ke Materi 5</a>
+    <a href="kuis.html">Lanjut ke Kuis →</a>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 TKJ Smart Learning | Media Pembelajaran Jaringan Komputer</p>
+  <p>Belajar • Memahami • Mempraktikkan</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navbar").classList.toggle("show");
+}
+
+document.querySelectorAll("#navbar a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    document.getElementById("navbar").classList.remove("show");
+  });
+});
+
+function resetAnswers() {
+  const confirmReset = confirm("Apakah kamu yakin ingin menghapus semua jawaban?");
+
+  if (confirmReset) {
+    document.querySelectorAll("textarea").forEach(function(area) {
+      area.value = "";
+    });
+  }
+}
+</script>
+
+</body>
+</html>
