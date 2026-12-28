@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi 3 | Topologi Jaringan Komputer</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f9ff;
+      color: #26384a;
+      line-height: 1.7;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 13px 6%;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid #e5eff8;
+      box-shadow: 0 5px 22px rgba(28,82,130,.07);
+    }
+
+    .header-inner {
+      max-width: 1250px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 43px;
+      height: 43px;
+      border-radius: 13px;
+      background: linear-gradient(135deg,#1477cf,#12549b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 22px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .logo-text strong {
+      font-size: 19px;
+      color: #12549b;
+    }
+
+    .logo-text strong span {
+      color: #e8ae17;
+    }
+
+    .logo-text small {
+      font-size: 9px;
+      color: #8092a5;
+      letter-spacing: 1.3px;
+      font-weight: bold;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px;
+      background: #f3f8fd;
+      border: 1px solid #e8f0f8;
+      border-radius: 15px;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: #62758a;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 15px;
+      border-radius: 10px;
+      transition: .25s;
+    }
+
+    .nav-menu a:hover {
+      color: #1266b3;
+      background: #e4f1ff;
+    }
+
+    .nav-menu a.active {
+      background: #1477cf;
+      color: white;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: #eaf4ff;
+      color: #1266b3;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      font-size: 23px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(120deg,#dcefff,#f8fbff);
+      padding: 48px 7%;
+    }
+
+    .hero-inner {
+      max-width: 1150px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .breadcrumb {
+      color: #7b8da0;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .label {
+      display: inline-block;
+      background: #fff0bd;
+      color: #946900;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      color: #12549b;
+      font-size: 38px;
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: #5b7085;
+      font-size: 15px;
+    }
+
+    .hero-image {
+      width: 43%;
+      height: 285px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(18,84,155,.15);
+    }
+
+    /* MAIN */
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 45px 25px 65px;
+    }
+
+    .section-heading {
+      margin-bottom: 22px;
+    }
+
+    .section-heading h2 {
+      color: #12549b;
+      font-size: 25px;
+      margin-bottom: 5px;
+    }
+
+    .section-heading p {
+      color: #75869a;
+      font-size: 14px;
+    }
+
+    .content-box {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 18px rgba(0,0,0,.04);
+      border: 1px solid #eaf1f8;
+    }
+
+    .content-box h2 {
+      color: #12549b;
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .content-box p {
+      color: #596d80;
+      text-align: justify;
+    }
+
+    /* TOPOLOGY CARDS */
+    .topology-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 20px;
+    }
+
+    .topology-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid #e5edf6;
+      box-shadow: 0 5px 18px rgba(0,0,0,.04);
+      transition: .3s;
+    }
+
+    .topology-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(18,84,155,.10);
+    }
+
+    .topology-top {
+      padding: 20px;
+      background: #eaf4ff;
+      border-bottom: 1px solid #dceafa;
+    }
+
+    .topology-number {
+      display: inline-block;
+      background: #1477cf;
+      color: white;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 15px;
+      margin-bottom: 8px;
+    }
+
+    .topology-top h3 {
+      color: #12549b;
+      font-size: 20px;
+    }
+
+    .topology-body {
+      padding: 20px;
+    }
+
+    .topology-body p {
+      color: #62758a;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .point {
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 9px;
+      font-size: 13px;
+    }
+
+    .advantage {
+      background: #eaf8f0;
+      color: #267548;
+    }
+
+    .disadvantage {
+      background: #fff0ee;
+      color: #a64c43;
+    }
+
+    .point strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .topology-card:last-child {
+      grid-column: 1 / -1;
+    }
+
+    /* TABEL */
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 500px;
+      font-size: 14px;
+    }
+
+    th {
+      background: #1477cf;
+      color: white;
+      padding: 13px;
+      text-align: left;
+    }
+
+    td {
+      padding: 13px;
+      border-bottom: 1px solid #e5edf6;
+      color: #53687c;
+    }
+
+    tr:nth-child(even) {
+      background: #f4f9ff;
+    }
+
+    /* RANGKUMAN */
+    .summary {
+      background: #fff5d5;
+      border-left: 5px solid #f2bd27;
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 30px;
+    }
+
+    .summary h2 {
+      color: #946900;
+      margin-bottom: 10px;
+    }
+
+    .summary p {
+      color: #65552b;
+      text-align: justify;
+    }
+
+    /* NAVIGASI */
+    .page-navigation {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 35px;
+    }
+
+    .page-navigation a {
+      background: #1477cf;
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 9px;
+      font-weight: bold;
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    .page-navigation a:hover {
+      background: #0d5599;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background: #123d68;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:750px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border: none;
+        border-radius: 0 0 15px 15px;
+        padding: 12px 5%;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-menu.show {
+        display: flex;
+      }
+
+      .hero-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .hero-image {
+        width: 100%;
+        height: 230px;
+      }
+
+      .topology-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topology-card:last-child {
+        grid-column: auto;
+      }
+
+      .page-navigation {
+        flex-direction: column;
+      }
+
+      .page-navigation a {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⌘</div>
+        <div class="logo-text">
+          <strong>NET<span>LEARN.</span></strong>
+          <small>SMART LEARNING • TKJ CLASS X</small>
+        </div>
+      </a>
+
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+      <nav class="nav-menu" id="navbar">
+        <a href="index.html">Beranda</a>
+        <a href="index.html#materi" class="active">Materi</a>
+        <a href="aktivitas.html">Aktivitas</a>
+        <a href="kuis.html">Kuis</a>
+        <a href="referensi.html">Referensi</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+
+      <div class="hero-content">
+        <div class="breadcrumb">
+          Beranda / Materi / Materi 3
+        </div>
+
+        <span class="label">MATERI PEMBELAJARAN 03</span>
+
+        <h1>Topologi Jaringan Komputer</h1>
+
+        <p>
+          Pelajari berbagai bentuk atau pola hubungan antarperangkat
+          dalam jaringan komputer, mulai dari Bus, Star, Ring,
+          Mesh, hingga Tree.
+        </p>
+      </div>
+
+      <img
+        src="images/topologi.jpg"
+        alt="Ilustrasi topologi jaringan komputer"
+        class="hero-image"
+      >
+
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- PENGERTIAN -->
+    <section class="content-box">
+      <h2>A. Pengertian Topologi Jaringan</h2>
+
+      <p>
+        Topologi jaringan komputer adalah pola atau bentuk hubungan
+        antara satu perangkat komputer dengan perangkat lainnya
+        dalam suatu jaringan. Topologi menggambarkan bagaimana
+        perangkat saling terhubung dan bagaimana jalur komunikasi
+        data berlangsung.
+      </p>
+
+      <p style="margin-top:12px;">
+        Pemilihan topologi jaringan perlu disesuaikan dengan kebutuhan,
+        jumlah perangkat, biaya pemasangan, serta kemudahan pengelolaan
+        jaringan.
+      </p>
+    </section>
+
+    <!-- JENIS TOPOLOGI -->
+    <div class="section-heading">
+      <h2>B. Jenis-Jenis Topologi Jaringan</h2>
+      <p>Kenali lima bentuk topologi jaringan yang umum dipelajari.</p>
+    </div>
+
+    <div class="topology-grid">
+
+      <!-- BUS -->
+      <article class="topology-card">
+        <div class="topology-top">
+          <span class="topology-number">TOPOLOGI 01</span>
+          <h3>Topologi Bus</h3>
+        </div>
+
+        <div class="topology-body">
+          <p>
+            Topologi Bus menghubungkan seluruh perangkat komputer
+            melalui satu kabel utama yang disebut backbone.
+            Data dikirimkan melalui jalur kabel tersebut.
+          </p>
+
+          <div class="point advantage">
+            <strong>✓ Kelebihan</strong>
+            Penggunaan kabel relatif sedikit dan biaya pemasangan
+            lebih sederhana.
+          </div>
+
+          <div class="point disadvantage">
+            <strong>✕ Kekurangan</strong>
+            Jika kabel utama mengalami kerusakan, komunikasi
+            jaringan dapat terganggu.
+          </div>
+        </div>
+      </article>
+
+      <!-- STAR -->
+      <article class="topology-card">
+        <div class="topology-top">
+          <span class="topology-number">TOPOLOGI 02</span>
+          <h3>Topologi Star</h3>
+        </div>
+
+        <div class="topology-body">
+          <p>
+            Topologi Star memiliki satu perangkat pusat,
+            biasanya switch atau hub. Seluruh komputer
+            terhubung langsung ke perangkat pusat tersebut.
+          </p>
+
+          <div class="point advantage">
+            <strong>✓ Kelebihan</strong>
+            Mudah dikelola dan jika satu kabel komputer rusak,
+            perangkat lain umumnya tetap dapat berkomunikasi.
+          </div>
+
+          <div class="point disadvantage">
+            <strong>✕ Kekurangan</strong>
+            Jika perangkat pusat mengalami kerusakan,
+            komunikasi jaringan dapat terganggu seluruhnya.
+          </div>
+        </div>
+      </article>
+
+      <!-- RING -->
+      <article class="topology-card">
+        <div class="topology-top">
+          <span class="topology-number">TOPOLOGI 03</span>
+          <h3>Topologi Ring</h3>
+        </div>
+
+        <div class="topology-body">
+          <p>
+            Topologi Ring menghubungkan setiap perangkat
+            membentuk sebuah lingkaran. Setiap perangkat
+            terhubung dengan perangkat sebelum dan sesudahnya.
+          </p>
+
+          <div class="point advantage">
+            <strong>✓ Kelebihan</strong>
+            Aliran komunikasi data dapat berlangsung secara
+            teratur sesuai mekanisme jaringan yang digunakan.
+          </div>
+
+          <div class="point disadvantage">
+            <strong>✕ Kekurangan</strong>
+            Gangguan pada salah satu bagian jalur dapat
+            memengaruhi komunikasi jaringan.
+          </div>
+        </div>
+      </article>
+
+      <!-- MESH -->
+      <article class="topology-card">
+        <div class="topology-top">
+          <span class="topology-number">TOPOLOGI 04</span>
+          <h3>Topologi Mesh</h3>
+        </div>
+
+        <div class="topology-body">
+          <p>
+            Topologi Mesh menghubungkan perangkat dengan
+            beberapa jalur koneksi ke perangkat lainnya.
+            Dengan demikian, tersedia jalur alternatif
+            untuk komunikasi data.
+          </p>
+
+          <div class="point advantage">
+            <strong>✓ Kelebihan</strong>
+            Memiliki jalur alternatif sehingga komunikasi
+            dapat tetap berlangsung ketika jalur tertentu terganggu.
+          </div>
+
+          <div class="point disadvantage">
+            <strong>✕ Kekurangan</strong>
+            Membutuhkan banyak kabel dan biaya pemasangan
+            serta pengelolaan yang lebih besar.
+          </div>
+        </div>
+      </article>
+
+      <!-- TREE -->
+      <article class="topology-card">
+        <div class="topology-top">
+          <span class="topology-number">TOPOLOGI 05</span>
+          <h3>Topologi Tree</h3>
+        </div>
+
+        <div class="topology-body">
+          <p>
+            Topologi Tree memiliki susunan jaringan bertingkat
+            atau hierarkis. Beberapa kelompok perangkat
+            terhubung melalui perangkat penghubung utama.
+          </p>
+
+          <div class="point advantage">
+            <strong>✓ Kelebihan</strong>
+            Memudahkan pengelompokan perangkat dan pengembangan
+            jaringan dalam beberapa bagian.
+          </div>
+
+          <div class="point disadvantage">
+            <strong>✕ Kekurangan</strong>
+            Kerusakan pada bagian utama jaringan dapat
+            memengaruhi kelompok perangkat di bawahnya.
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- PERBANDINGAN -->
+    <section class="content-box" style="margin-top:30px;">
+      <h2>C. Perbandingan Topologi Jaringan</h2>
+
+      <p>
+        Berikut ringkasan karakteristik dari masing-masing
+        topologi jaringan.
+      </p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Jenis</th>
+              <th>Bentuk Hubungan</th>
+              <th>Karakteristik</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Bus</td>
+              <td>Satu kabel utama</td>
+              <td>Sederhana dan hemat kabel</td>
+            </tr>
+
+            <tr>
+              <td>Star</td>
+              <td>Terpusat</td>
+              <td>Mudah dikelola</td>
+            </tr>
+
+            <tr>
+              <td>Ring</td>
+              <td>Melingkar</td>
+              <td>Aliran data teratur</td>
+            </tr>
+
+            <tr>
+              <td>Mesh</td>
+              <td>Banyak jalur koneksi</td>
+              <td>Memiliki jalur alternatif</td>
+            </tr>
+
+            <tr>
+              <td>Tree</td>
+              <td>Bertingkat</td>
+              <td>Terstruktur dan hierarkis</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PENERAPAN -->
+    <section class="content-box">
+      <h2>D. Penerapan Topologi Jaringan</h2>
+
+      <p>
+        Salah satu topologi yang sering digunakan dalam
+        laboratorium komputer sekolah adalah Topologi Star.
+        Komputer siswa dihubungkan ke switch sebagai perangkat
+        pusat sehingga koneksi setiap komputer dapat dikelola
+        dengan lebih mudah.
+      </p>
+    </section>
+
+    <!-- RANGKUMAN -->
+    <section class="summary">
+      <h2>E. Rangkuman Materi</h2>
+
+      <p>
+        Topologi jaringan merupakan pola hubungan antarperangkat
+        dalam suatu jaringan komputer. Jenis topologi yang
+        dipelajari meliputi Bus, Star, Ring, Mesh, dan Tree.
+        Setiap topologi memiliki karakteristik, kelebihan,
+        dan kekurangan masing-masing. Pemilihannya perlu
+        disesuaikan dengan kebutuhan serta kondisi jaringan.
+      </p>
+    </section>
+
+    <!-- NAVIGASI -->
+    <div class="page-navigation">
+      <a href="materi2.html">← Materi Sebelumnya</a>
+      <a href="materi4.html">Lanjut Materi 4 →</a>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 NETLEARN | TKJ Smart Learning</p>
+    <p>Belajar • Memahami • Mempraktikkan</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navbar").classList.toggle("show");
+    }
+
+    document.querySelectorAll("#navbar a").forEach(function(link) {
+      link.addEventListener("click", function() {
+        document.getElementById("navbar").classList.remove("show");
+      });
+    });
+  </script>
+
+</body>
+</html>
