@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materi 4 - Perangkat Jaringan | NETLEARN</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  background: #f5f9fe;
+  color: #26384a;
+  line-height: 1.7;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 13px 6%;
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #e5eff8;
+  box-shadow: 0 5px 22px rgba(28,82,130,.07);
+}
+
+.header-inner {
+  max-width: 1250px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#1477cf,#12549b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 22px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.logo-text strong {
+  font-size: 19px;
+  color: #12549b;
+}
+
+.logo-text strong span {
+  color: #e8ae17;
+}
+
+.logo-text small {
+  font-size: 9px;
+  color: #8092a5;
+  letter-spacing: 1.3px;
+  font-weight: bold;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  background: #f3f8fd;
+  border: 1px solid #e8f0f8;
+  border-radius: 15px;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: #62758a;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 15px;
+  border-radius: 10px;
+  transition: .25s;
+}
+
+.nav-menu a:hover {
+  color: #1266b3;
+  background: #e4f1ff;
+}
+
+.nav-menu a.active {
+  background: #1477cf;
+  color: white;
+  box-shadow: 0 4px 10px rgba(20,119,207,.2);
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: #eaf4ff;
+  color: #1266b3;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 45px 6%;
+}
+
+.breadcrumb {
+  color: #7c91a6;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.breadcrumb a {
+  color: #1477cf;
+  text-decoration: none;
+}
+
+.hero {
+  background: linear-gradient(120deg,#12549b,#258bdc);
+  border-radius: 22px;
+  padding: 42px;
+  color: white;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 35px;
+  overflow: hidden;
+}
+
+.hero .label {
+  display: inline-block;
+  background: #ffdc78;
+  color: #654c00;
+  padding: 5px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 13px;
+}
+
+.hero h1 {
+  font-size: 32px;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #e3f1ff;
+  font-size: 15px;
+}
+
+.hero img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 4px solid rgba(255,255,255,.25);
+}
+
+.content-card {
+  background: white;
+  padding: 28px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  border: 1px solid #e8f0f8;
+  box-shadow: 0 5px 20px rgba(40,85,130,.04);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #12549b;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.section-number {
+  background: #e5f2ff;
+  color: #1477cf;
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.device-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 17px;
+  margin-top: 20px;
+}
+
+.device-card {
+  padding: 21px;
+  border-radius: 15px;
+  border: 1px solid #e3edf8;
+  background: #fbfdff;
+  transition: .25s;
+}
+
+.device-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(30,100,160,.09);
+  border-color: #b9dcfa;
+}
+
+.device-icon {
+  width: 48px;
+  height: 48px;
+  background: #e5f2ff;
+  color: #1477cf;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  border-radius: 13px;
+  margin-bottom: 12px;
+}
+
+.device-card h3 {
+  color: #12549b;
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.device-card p {
+  font-size: 14px;
+  color: #65788c;
+}
+
+.example {
+  background: #fff9e8;
+  border-left: 4px solid #edbb35;
+  padding: 17px 20px;
+  border-radius: 8px;
+  margin-top: 17px;
+  font-size: 14px;
+}
+
+.summary {
+  background: #eaf5ff;
+  padding: 23px;
+  border-radius: 15px;
+  margin-top: 12px;
+}
+
+.summary h3 {
+  color: #12549b;
+  margin-bottom: 10px;
+}
+
+.summary ul {
+  padding-left: 20px;
+}
+
+.navigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.navigation-buttons a {
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.prev {
+  background: white;
+  color: #1477cf;
+  border: 1px solid #cfe4f8;
+}
+
+.next {
+  background: #1477cf;
+  color: white;
+}
+
+.navigation-buttons a:hover {
+  transform: translateY(-2px);
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8293a5;
+  font-size: 13px;
+  border-top: 1px solid #e5edf5;
+  background: white;
+}
+
+@media (max-width:750px) {
+  header { padding: 11px 5%; }
+
+  .menu-toggle { display: block; }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    background: white;
+    border: none;
+    border-radius: 0 0 16px 16px;
+    padding: 12px 5%;
+    box-shadow: 0 12px 20px rgba(0,0,0,.09);
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-menu.show { display: flex; }
+
+  .nav-menu a { padding: 12px 15px; }
+
+  .container { padding: 30px 5%; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 27px;
+  }
+
+  .hero h1 { font-size: 26px; }
+
+  .device-grid { grid-template-columns: 1fr; }
+
+  .content-card { padding: 21px; }
+}
+
+@media (max-width:420px) {
+  .navigation-buttons a {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">⌘</div>
+      <div class="logo-text">
+        <strong>NET<span>LEARN.</span></strong>
+        <small>SMART LEARNING • TKJ CLASS X</small>
+      </div>
+    </a>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <nav class="nav-menu" id="navbar">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#materi" class="active">Materi</a>
+      <a href="aktivitas.html">Aktivitas</a>
+      <a href="kuis.html">Kuis</a>
+      <a href="referensi.html">Referensi</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="breadcrumb">
+    <a href="index.html">Beranda</a> /
+    <a href="index.html#materi">Materi</a> /
+    Materi 4
+  </div>
+
+  <section class="hero">
+    <div>
+      <span class="label">MATERI 04</span>
+      <h1>Perangkat Jaringan Komputer</h1>
+      <p>
+        Mengenal berbagai perangkat jaringan komputer beserta fungsi
+        dan perannya dalam menghubungkan perangkat satu dengan lainnya.
+      </p>
+    </div>
+    <img src="images/perangkat.jpg" alt="Perangkat jaringan komputer">
+  </section>
+
+  <section class="content-card">
+    <h2 class="section-title">
+      <span class="section-number">A</span>
+      Pengertian Perangkat Jaringan
+    </h2>
+    <p>
+      Perangkat jaringan komputer adalah alat yang digunakan untuk
+      menghubungkan komputer dengan perangkat lainnya agar dapat
+      saling berkomunikasi dan bertukar data melalui jaringan.
+    </p>
+    <p>
+      Setiap perangkat memiliki fungsi yang berbeda, mulai dari
+      menghubungkan komputer, mengatur lalu lintas data, hingga
+      menyediakan akses jaringan nirkabel.
+    </p>
+  </section>
+
+  <section class="content-card">
+    <h2 class="section-title">
+      <span class="section-number">B</span>
+      Jenis dan Fungsi Perangkat Jaringan
+    </h2>
+
+    <p>
+      Berikut beberapa perangkat jaringan yang sering digunakan
+      dalam instalasi jaringan komputer.
+    </p>
+
+    <div class="device-grid">
+
+      <div class="device-card">
+        <div class="device-icon">💻</div>
+        <h3>1. NIC (Network Interface Card)</h3>
+        <p>
+          NIC merupakan perangkat keras yang memungkinkan komputer
+          terhubung ke jaringan. NIC dapat menggunakan koneksi kabel
+          maupun nirkabel.
+        </p>
+      </div>
+
+      <div class="device-card">
+        <div class="device-icon">🔌</div>
+        <h3>2. Hub</h3>
+        <p>
+          Hub berfungsi menghubungkan beberapa perangkat dalam satu
+          jaringan dan meneruskan sinyal data ke seluruh port yang tersedia.
+        </p>
+      </div>
+
+      <div class="device-card">
+        <div class="device-icon">🔀</div>
+        <h3>3. Switch</h3>
+        <p>
+          Switch menghubungkan beberapa perangkat dalam jaringan LAN
+          dan meneruskan data berdasarkan alamat MAC perangkat tujuan.
+        </p>
+      </div>
+
+      <div class="device-card">
+        <div class="device-icon">🌐</div>
+        <h3>4. Router</h3>
+        <p>
+          Router berfungsi menghubungkan dua jaringan atau lebih
+          serta menentukan jalur pengiriman paket data menuju jaringan tujuan.
+        </p>
+      </div>
+
+      <div class="device-card">
+        <div class="device-icon">📡</div>
+        <h3>5. Modem</h3>
+        <p>
+          Modem merupakan perangkat yang melakukan proses modulasi
+          dan demodulasi agar data dapat dikirimkan melalui media komunikasi.
+        </p>
+      </div>
+
+      <div class="device-card">
+        <div class="device-icon">📶</div>
+        <h3>6. Access Point</h3>
+        <p>
+          Access Point berfungsi menyediakan akses jaringan nirkabel
+          atau WiFi sehingga perangkat dapat terhubung tanpa kabel.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="content-card">
+    <h2 class="section-title">
+      <span class="section-number">C</span>
+      Contoh Penggunaan Perangkat Jaringan
+    </h2>
+
+    <p>
+      Dalam laboratorium komputer sekolah, beberapa perangkat
+      jaringan bekerja bersama agar komputer dapat saling terhubung.
+    </p>
+
+    <div class="example">
+      <strong>Contoh penerapan:</strong>
+      <p>
+        Komputer siswa menggunakan NIC untuk terhubung ke switch.
+        Switch menghubungkan beberapa komputer dalam jaringan LAN.
+        Router digunakan untuk menghubungkan jaringan LAN tersebut
+        ke jaringan lain atau internet. Access Point menyediakan
+        koneksi WiFi bagi perangkat nirkabel.
+      </p>
+    </div>
+  </section>
+
+  <section class="content-card">
+    <h2 class="section-title">
+      <span class="section-number">D</span>
+      Rangkuman
+    </h2>
+
+    <div class="summary">
+      <h3>Hal penting yang perlu diingat</h3>
+      <ul>
+        <li>NIC memungkinkan komputer terhubung ke jaringan.</li>
+        <li>Hub menghubungkan perangkat dan meneruskan sinyal ke seluruh port.</li>
+        <li>Switch menghubungkan perangkat LAN dan meneruskan data berdasarkan alamat MAC.</li>
+        <li>Router menghubungkan jaringan yang berbeda.</li>
+        <li>Modem melakukan proses modulasi dan demodulasi.</li>
+        <li>Access Point menyediakan koneksi jaringan WiFi.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="navigation-buttons">
+    <a href="materi3.html" class="prev">← Materi Sebelumnya</a>
+    <a href="materi5.html" class="next">Materi Selanjutnya →</a>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 NETLEARN. Smart Learning – TKJ Class X.
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navbar").classList.toggle("show");
+}
+
+document.querySelectorAll("#navbar a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    document.getElementById("navbar").classList.remove("show");
+  });
+});
+</script>
+
+</body>
+</html>
