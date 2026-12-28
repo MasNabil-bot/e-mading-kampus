@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materi 5 | Penerapan dan Permasalahan Jaringan Komputer</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7fbff;
+  color: #26384a;
+  line-height: 1.7;
+}
+
+header {
+  background: white;
+  padding: 15px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1266b3;
+}
+
+.logo span {
+  color: #e9ad00;
+}
+
+nav {
+  display: flex;
+  gap: 23px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #34495e;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover,
+nav a.active {
+  color: #1477cf;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #1266b3;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.page-banner {
+  background: linear-gradient(120deg, #dcefff, #f5faff);
+  padding: 45px 7%;
+  text-align: center;
+}
+
+.breadcrumb {
+  color: #71869b;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.page-banner h1 {
+  color: #12549b;
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.page-banner p {
+  color: #5c7085;
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 40px 25px 65px;
+}
+
+.hero-image {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 35px;
+  background: #e5f3ff;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.content-section {
+  background: white;
+  padding: 25px;
+  margin-bottom: 22px;
+  border-radius: 13px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+  border-left: 5px solid #1477cf;
+}
+
+.content-section h2 {
+  color: #12549b;
+  font-size: 22px;
+  margin-bottom: 13px;
+}
+
+.content-section p {
+  color: #52677d;
+  margin-bottom: 10px;
+  text-align: justify;
+}
+
+.content-section ul,
+.content-section ol {
+  padding-left: 22px;
+  color: #52677d;
+}
+
+.content-section li {
+  margin-bottom: 8px;
+}
+
+.example-box {
+  background: #eaf5ff;
+  border-radius: 10px;
+  padding: 18px;
+  margin-top: 15px;
+}
+
+.example-box strong {
+  color: #12549b;
+}
+
+.problem-card {
+  background: #f8fbff;
+  border: 1px solid #e0edf9;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 16px 0;
+  transition: .3s;
+}
+
+.problem-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+
+.problem-card h3 {
+  color: #1477cf;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.problem-card p {
+  margin-bottom: 6px;
+}
+
+.solution-box {
+  background: #f0f9f2;
+  border-left: 5px solid #45a66a;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 18px;
+}
+
+.solution-box h3 {
+  color: #267b48;
+  margin-bottom: 10px;
+}
+
+.summary {
+  background: #fff5d5;
+  border-left: 5px solid #f2bd27;
+  padding: 23px;
+  border-radius: 12px;
+  margin-top: 25px;
+}
+
+.summary h2 {
+  color: #946900;
+  margin-bottom: 10px;
+}
+
+.summary p {
+  color: #65552b;
+}
+
+.navigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.navigation-buttons a {
+  text-decoration: none;
+  background: #1477cf;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.navigation-buttons a:hover {
+  background: #0d5599;
+}
+
+footer {
+  background: #123d68;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  header {
+    padding: 15px 5%;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  nav.show {
+    display: flex;
+  }
+
+  nav a {
+    padding: 13px 7%;
+    border-top: 1px solid #edf2f7;
+  }
+
+  .page-banner h1 {
+    font-size: 26px;
+  }
+
+  .hero-image {
+    height: 220px;
+  }
+
+  .content-section {
+    padding: 20px;
+  }
+
+  .content-section h2 {
+    font-size: 19px;
+  }
+
+  .navigation-buttons {
+    flex-direction: column;
+  }
+
+  .navigation-buttons a {
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <div class="logo">TKJ <span>SMART LEARNING</span></div>
+
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+  <nav id="navbar">
+    <a href="index.html">Beranda</a>
+    <a href="index.html#materi" class="active">Materi</a>
+    <a href="aktivitas.html">Aktivitas</a>
+    <a href="kuis.html">Kuis</a>
+    <a href="referensi.html">Referensi</a>
+  </nav>
+</header>
+
+<!-- JUDUL HALAMAN -->
+<section class="page-banner">
+  <div class="breadcrumb">Beranda / Materi / Materi 5</div>
+  <h1>Penerapan dan Permasalahan Jaringan Komputer</h1>
+  <p>Mengenal penerapan jaringan komputer dan cara mengatasi permasalahan yang sering terjadi.</p>
+</section>
+
+<main class="container">
+
+  <!-- GAMBAR UTAMA -->
+  <img
+    src="images/troubleshooting.jpg"
+    alt="Ilustrasi permasalahan dan pemeriksaan jaringan komputer"
+    class="hero-image"
+  >
+
+  <!-- A. PENERAPAN -->
+  <section class="content-section">
+    <h2>A. Penerapan Jaringan Komputer</h2>
+
+    <p>
+      Jaringan komputer telah digunakan dalam berbagai bidang
+      kehidupan untuk mempermudah komunikasi, pertukaran data,
+      dan penggunaan sumber daya secara bersama-sama.
+    </p>
+
+    <ul>
+      <li><strong>Sekolah:</strong> menghubungkan komputer di laboratorium dan menyediakan akses internet untuk pembelajaran.</li>
+      <li><strong>Kantor:</strong> menghubungkan komputer pegawai agar dapat berbagi dokumen dan printer.</li>
+      <li><strong>Rumah:</strong> menghubungkan HP, laptop, dan perangkat lainnya melalui Wi-Fi.</li>
+      <li><strong>Komunikasi:</strong> mendukung komunikasi online melalui aplikasi pesan dan konferensi video.</li>
+    </ul>
+
+    <div class="example-box">
+      <strong>Contoh penerapan di sekolah:</strong>
+      <p>
+        Komputer di laboratorium sekolah terhubung melalui switch.
+        Dengan jaringan tersebut, siswa dapat mengakses internet,
+        mengerjakan tugas, dan menggunakan sumber daya jaringan
+        yang tersedia.
+      </p>
+    </div>
+  </section>
+
+  <!-- B. PERMASALAHAN -->
+  <section class="content-section">
+    <h2>B. Permasalahan pada Jaringan Komputer</h2>
+
+    <p>
+      Dalam penggunaannya, jaringan komputer terkadang mengalami
+      gangguan yang menyebabkan koneksi tidak berjalan dengan baik.
+      Beberapa permasalahan yang sering terjadi antara lain:
+    </p>
+
+    <div class="problem-card">
+      <h3>1. Komputer Tidak Terhubung ke Jaringan</h3>
+      <p>
+        Komputer tidak dapat berkomunikasi dengan perangkat lain
+        dalam jaringan.
+      </p>
+      <p><strong>Kemungkinan penyebab:</strong> kabel jaringan terlepas, NIC bermasalah, atau konfigurasi jaringan tidak tepat.</p>
+    </div>
+
+    <div class="problem-card">
+      <h3>2. Tidak Dapat Mengakses Internet</h3>
+      <p>
+        Komputer terhubung ke jaringan lokal, tetapi tidak dapat
+        membuka halaman internet.
+      </p>
+      <p><strong>Kemungkinan penyebab:</strong> koneksi internet terputus, router bermasalah, atau pengaturan jaringan tidak sesuai.</p>
+    </div>
+
+    <div class="problem-card">
+      <h3>3. Kabel Jaringan Rusak</h3>
+      <p>
+        Kabel atau konektor jaringan yang rusak dapat menyebabkan
+        koneksi menjadi tidak stabil atau terputus.
+      </p>
+      <p><strong>Kemungkinan penyebab:</strong> kabel tertekuk, putus, atau konektor tidak terpasang dengan benar.</p>
+    </div>
+
+    <div class="problem-card">
+      <h3>4. Perangkat Jaringan Mati</h3>
+      <p>
+        Perangkat seperti switch, router, atau access point tidak
+        dapat bekerja karena tidak mendapatkan daya listrik.
+      </p>
+      <p><strong>Kemungkinan penyebab:</strong> kabel daya terlepas, adaptor rusak, atau perangkat mengalami gangguan.</p>
+    </div>
+
+    <div class="problem-card">
+      <h3>5. Kesalahan Konfigurasi Jaringan</h3>
+      <p>
+        Pengaturan jaringan yang tidak sesuai dapat menyebabkan
+        perangkat gagal berkomunikasi.
+      </p>
+      <p><strong>Kemungkinan penyebab:</strong> alamat IP, subnet mask, atau gateway tidak sesuai.</p>
+    </div>
+  </section>
+
+  <!-- C. LANGKAH PEMERIKSAAN -->
+  <section class="content-section">
+    <h2>C. Langkah-Langkah Mengatasi Permasalahan Jaringan</h2>
+
+    <p>
+      Untuk mengatasi gangguan jaringan komputer, pemeriksaan
+      perlu dilakukan secara bertahap agar penyebab masalah
+      dapat ditemukan dengan lebih mudah.
+    </p>
+
+    <ol>
+      <li>Periksa kabel jaringan dan konektor untuk memastikan terpasang dengan benar.</li>
+      <li>Pastikan komputer dan perangkat jaringan mendapatkan daya listrik.</li>
+      <li>Periksa koneksi komputer ke jaringan.</li>
+      <li>Periksa pengaturan jaringan seperti alamat IP dan gateway.</li>
+      <li>Lakukan pengujian koneksi untuk mengetahui apakah jaringan sudah berjalan normal.</li>
+      <li>Identifikasi penyebab gangguan dan lakukan perbaikan sesuai masalah yang ditemukan.</li>
+    </ol>
+
+    <div class="solution-box">
+      <h3>Tips Troubleshooting</h3>
+      <p>
+        Lakukan pemeriksaan dari hal yang paling sederhana terlebih
+        dahulu, seperti kabel dan sumber listrik, sebelum memeriksa
+        konfigurasi jaringan. Cara ini membantu proses pencarian
+        masalah menjadi lebih terarah.
+      </p>
+    </div>
+  </section>
+
+  <!-- D. CONTOH KASUS -->
+  <section class="content-section">
+    <h2>D. Contoh Kasus Permasalahan Jaringan</h2>
+
+    <p>
+      Sebuah laboratorium komputer memiliki beberapa komputer
+      yang terhubung ke switch. Komputer dapat saling terhubung
+      dalam jaringan lokal, tetapi tidak dapat mengakses internet.
+    </p>
+
+    <div class="example-box">
+      <strong>Analisis kasus:</strong>
+
+      <p><strong>1. Kemungkinan penyebab:</strong></p>
+      <p>
+        Koneksi internet dari penyedia layanan mengalami gangguan,
+        router bermasalah, atau pengaturan gateway tidak tepat.
+      </p>
+
+      <p><strong>2. Perangkat yang perlu diperiksa:</strong></p>
+      <p>
+        Router, modem, kabel penghubung, dan konfigurasi jaringan
+        pada komputer.
+      </p>
+
+      <p><strong>3. Langkah pemeriksaan:</strong></p>
+      <p>
+        Periksa koneksi modem dan router, pastikan perangkat menyala,
+        periksa kabel penghubung, kemudian periksa konfigurasi jaringan.
+      </p>
+    </div>
+  </section>
+
+  <!-- RANGKUMAN -->
+  <section class="summary">
+    <h2>E. Rangkuman Materi</h2>
+
+    <p>
+      Jaringan komputer diterapkan dalam berbagai bidang seperti
+      sekolah, kantor, rumah, dan komunikasi. Dalam penggunaannya,
+      jaringan dapat mengalami gangguan seperti komputer tidak
+      terhubung, internet tidak dapat diakses, kabel rusak,
+      perangkat mati, dan kesalahan konfigurasi. Permasalahan
+      tersebut dapat diatasi melalui pemeriksaan secara bertahap
+      untuk menemukan penyebab dan menentukan langkah perbaikan
+      yang tepat.
+    </p>
+  </section>
+
+  <!-- NAVIGASI -->
+  <div class="navigation-buttons">
+    <a href="materi4.html">← Materi Sebelumnya</a>
+    <a href="aktivitas.html">Lanjut ke Aktivitas →</a>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 TKJ Smart Learning | Media Pembelajaran Jaringan Komputer</p>
+  <p>Belajar • Memahami • Mempraktikkan</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navbar").classList.toggle("show");
+}
+
+document.querySelectorAll("#navbar a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    document.getElementById("navbar").classList.remove("show");
+  });
+});
+</script>
+
+</body>
+</html>
