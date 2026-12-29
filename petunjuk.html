@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petunjuk Pembelajaran | TKJ Smart Learning</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f7fc;
+      color: #263247;
+      line-height: 1.7;
+    }
+
+    /* NAVBAR */
+    header {
+      background: #fff;
+      padding: 15px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: bold;
+      color: #101b3d;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #e8b93f;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #263247;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #d6a51e;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      border: none;
+      background: none;
+      color: #101b3d;
+      cursor: pointer;
+    }
+
+    /* HEADER HALAMAN */
+    .page-header {
+      background: linear-gradient(135deg, #101b3d, #263f75);
+      color: white;
+      text-align: center;
+      padding: 65px 20px;
+    }
+
+    .page-header .label {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .page-header h1 {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .page-header p {
+      color: #e1e8f5;
+      font-size: 16px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    /* KONTEN UTAMA */
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 55px 25px 70px;
+    }
+
+    .intro {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      margin-bottom: 35px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border-left: 5px solid #e8b93f;
+    }
+
+    .intro h2 {
+      color: #101b3d;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .intro p {
+      color: #68758a;
+      font-size: 15px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      color: #101b3d;
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .section-heading p {
+      color: #68758a;
+      font-size: 14px;
+    }
+
+    /* LANGKAH PEMBELAJARAN */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 60px;
+    }
+
+    .step-card {
+      background: white;
+      padding: 24px;
+      border-radius: 14px;
+      display: flex;
+      gap: 17px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.09);
+    }
+
+    .step-number {
+      min-width: 42px;
+      height: 42px;
+      background: #101b3d;
+      color: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 17px;
+    }
+
+    .step-content h3 {
+      color: #101b3d;
+      font-size: 17px;
+      margin-bottom: 7px;
+    }
+
+    .step-content p {
+      color: #68758a;
+      font-size: 14px;
+    }
+
+    /* TUJUAN PEMBELAJARAN */
+    .goals-section {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .goals-section h2 {
+      color: #101b3d;
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .goals-section .description {
+      color: #68758a;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .goal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .goal-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 15px;
+      background: #f4f7fc;
+      border-radius: 9px;
+      font-size: 14px;
+    }
+
+    .check {
+      color: #1b8a59;
+      font-weight: bold;
+      font-size: 17px;
+    }
+
+    /* HAL YANG PERLU DIPERHATIKAN */
+    .attention-section {
+      background: #fff9e9;
+      padding: 30px;
+      border-radius: 15px;
+      border: 1px solid #f2dfa9;
+    }
+
+    .attention-section h2 {
+      color: #101b3d;
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    .attention-section ul {
+      padding-left: 22px;
+      color: #5f5b4c;
+      font-size: 14px;
+    }
+
+    .attention-section li {
+      margin-bottom: 10px;
+      padding-left: 5px;
+    }
+
+    /* AJAKAN */
+    .closing {
+      margin-top: 35px;
+      background: linear-gradient(135deg, #101b3d, #263f75);
+      color: white;
+      padding: 30px;
+      text-align: center;
+      border-radius: 15px;
+    }
+
+    .closing h2 {
+      margin-bottom: 10px;
+      font-size: 23px;
+    }
+
+    .closing p {
+      color: #e1e8f5;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .closing a {
+      display: inline-block;
+      background: #e8b93f;
+      color: #101b3d;
+      text-decoration: none;
+      padding: 11px 23px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .closing a:hover {
+      background: #ffd66b;
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #101b3d;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 5%;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 10px 5% 20px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      nav a {
+        width: 100%;
+        padding: 13px 0;
+      }
+
+      .page-header {
+        padding: 50px 20px;
+      }
+
+      .page-header h1 {
+        font-size: 28px;
+      }
+
+      .container {
+        padding: 35px 18px 50px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .goals-section,
+      .attention-section {
+        padding: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <a href="index.html" class="logo">
+      TKJ <span>SMART LEARNING</span>
+    </a>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <nav id="navbar">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#materi">Materi</a>
+      <a href="aktivitas.html">Aktivitas</a>
+      <a href="kuis.html">Kuis</a>
+      <a href="referensi.html">Referensi</a>
+      <a href="video.html">Video Pembelajaran</a>
+      <a href="petunjuk.html" class="active">Petunjuk</a>
+    </nav>
+  </header>
+
+  <!-- HEADER HALAMAN -->
+  <section class="page-header">
+    <span class="label">PANDUAN BELAJAR SISWA</span>
+    <h1>Petunjuk Pembelajaran</h1>
+    <p>
+      Panduan sederhana untuk membantumu menggunakan
+      TKJ Smart Learning dengan mudah, terarah, dan menyenangkan.
+    </p>
+  </section>
+
+  <!-- KONTEN -->
+  <main class="container">
+
+    <!-- PENGANTAR -->
+    <section class="intro">
+      <h2>Selamat Datang di TKJ Smart Learning!</h2>
+      <p>
+        Sebelum memulai pembelajaran, yuk kenali terlebih dahulu
+        cara menggunakan website ini. Di dalam website ini kamu dapat
+        membaca materi, menonton video, mengerjakan aktivitas,
+        mengikuti kuis, dan membuka referensi tambahan.
+        Ikuti panduan berikut agar kegiatan belajarmu berjalan
+        lebih mudah dan teratur.
+      </p>
+    </section>
+
+    <!-- LANGKAH PEMBELAJARAN -->
+    <section>
+      <div class="section-heading">
+        <h2>Langkah-Langkah Pembelajaran</h2>
+        <p>Ikuti enam langkah berikut secara berurutan.</p>
+      </div>
+
+      <div class="steps">
+
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <h3>Mulai dari Halaman Beranda</h3>
+            <p>
+              Buka halaman Beranda terlebih dahulu. Bacalah pengantar
+              dan tujuan pembelajaran agar kamu mengetahui materi
+              yang akan dipelajari serta kemampuan yang diharapkan
+              setelah pembelajaran selesai.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <h3>Pelajari Materi</h3>
+            <p>
+              Pilih menu Materi Pembelajaran dan pelajari setiap topik
+              secara berurutan. Bacalah penjelasan dengan teliti
+              serta perhatikan gambar atau contoh yang tersedia
+              agar lebih mudah memahami jaringan komputer.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <h3>Tonton Video Pembelajaran</h3>
+            <p>
+              Buka menu Video Pembelajaran dan pilih video yang
+              tersedia. Perhatikan penjelasan dalam video.
+              Jika ada bagian yang belum dipahami, kamu dapat
+              memutar kembali video tersebut.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <div class="step-content">
+            <h3>Kerjakan Aktivitas Pembelajaran</h3>
+            <p>
+              Setelah mempelajari materi, lanjutkan dengan mengerjakan
+              aktivitas dan latihan yang tersedia. Cobalah menjawab
+              berdasarkan pemahaman sendiri dan gunakan konsep
+              yang sudah kamu pelajari.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">05</div>
+          <div class="step-content">
+            <h3>Kerjakan Kuis Interaktif</h3>
+            <p>
+              Buka menu Kuis untuk menguji pemahamanmu.
+              Bacalah setiap pertanyaan dengan teliti sebelum memilih
+              jawaban. Gunakan hasil kuis sebagai bahan evaluasi
+              untuk mengetahui materi yang sudah dan belum kamu kuasai.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">06</div>
+          <div class="step-content">
+            <h3>Pelajari Referensi</h3>
+            <p>
+              Jika ingin mengetahui lebih banyak tentang jaringan
+              komputer, bukalah menu Referensi. Kamu dapat membaca
+              sumber tambahan untuk memperluas pengetahuan
+              dan memperdalam pemahaman.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TUJUAN PEMBELAJARAN -->
+    <section class="goals-section">
+      <h2>Tujuan Pembelajaran</h2>
+      <p class="description">
+        Setelah mengikuti pembelajaran melalui website ini,
+        kamu diharapkan mampu:
+      </p>
+
+      <div class="goal-list">
+        <div class="goal-item">
+          <span class="check">✓</span>
+          <span>Menjelaskan pengertian dan fungsi jaringan komputer dengan benar.</span>
+        </div>
+
+        <div class="goal-item">
+          <span class="check">✓</span>
+          <span>Mengidentifikasi jenis-jenis jaringan komputer berdasarkan jangkauannya.</span>
+        </div>
+
+        <div class="goal-item">
+          <span class="check">✓</span>
+          <span>Menjelaskan berbagai macam topologi jaringan komputer beserta karakteristiknya.</span>
+        </div>
+
+        <div class="goal-item">
+          <span class="check">✓</span>
+          <span>Mengidentifikasi perangkat jaringan komputer beserta fungsi masing-masing.</span>
+        </div>
+
+        <div class="goal-item">
+          <span class="check">✓</span>
+          <span>Menganalisis permasalahan sederhana pada jaringan komputer dan memahami cara penanganannya.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HAL YANG PERLU DIPERHATIKAN -->
+    <section class="attention-section">
+      <h2>Hal yang Perlu Diperhatikan</h2>
+
+      <ul>
+        <li>Pelajari materi secara berurutan agar pemahamanmu terbentuk dari dasar.</li>
+        <li>Perhatikan gambar, ilustrasi, dan video karena dapat membantu menjelaskan materi.</li>
+        <li>Kerjakan setiap aktivitas berdasarkan pemahaman sendiri dan jangan terburu-buru.</li>
+        <li>Bacalah kembali materi jika masih ada penjelasan yang belum kamu pahami.</li>
+        <li>Manfaatkan referensi tambahan untuk memperoleh pengetahuan yang lebih luas.</li>
+        <li>Pastikan koneksi internet stabil agar materi dan video dapat diakses dengan lancar.</li>
+      </ul>
+    </section>
+
+    <!-- AJAKAN MULAI BELAJAR -->
+    <section class="closing">
+      <h2>Sudah Siap untuk Belajar?</h2>
+      <p>
+        Yuk, mulai perjalanan belajarmu dan pahami jaringan komputer
+        langkah demi langkah melalui TKJ Smart Learning!
+      </p>
+      <a href="index.html#materi">Mulai Pelajari Materi</a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 TKJ Smart Learning | Media Pembelajaran Jaringan Komputer</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navbar").classList.toggle("show");
+    }
+
+    document.querySelectorAll("#navbar a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("navbar").classList.remove("show");
+      });
+    });
+  </script>
+
+</body>
+</html>
