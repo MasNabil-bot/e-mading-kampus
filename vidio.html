@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Pembelajaran | TKJ Smart Learning</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f7fc;
+      color: #263247;
+    }
+
+    /* NAVBAR */
+    header {
+      background: #fff;
+      padding: 15px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: bold;
+      color: #101b3d;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #e8b93f;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #263247;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #d6a51e;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      border: none;
+      background: none;
+      color: #101b3d;
+      cursor: pointer;
+    }
+
+    /* JUDUL HALAMAN */
+    .page-header {
+      background: linear-gradient(135deg, #101b3d, #263f75);
+      color: white;
+      text-align: center;
+      padding: 65px 20px;
+    }
+
+    .page-header h1 {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .page-header p {
+      font-size: 16px;
+      color: #e1e8f5;
+      line-height: 1.7;
+    }
+
+    /* KONTEN VIDEO */
+    .video-container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 55px 25px 70px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      color: #101b3d;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #68758a;
+      font-size: 15px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .video-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+      transition: 0.3s;
+    }
+
+    .video-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #101b3d;
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .video-info {
+      padding: 20px;
+    }
+
+    .video-info h3 {
+      color: #101b3d;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .video-info p {
+      color: #68758a;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .video-number {
+      display: inline-block;
+      background: #fff4ce;
+      color: #8b6910;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #101b3d;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 5%;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 10px 5% 20px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      nav a {
+        width: 100%;
+        padding: 13px 0;
+      }
+
+      .page-header {
+        padding: 50px 20px;
+      }
+
+      .page-header h1 {
+        font-size: 28px;
+      }
+
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .video-container {
+        padding: 40px 18px 55px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <a href="index.html" class="logo">
+      TKJ <span>SMART LEARNING</span>
+    </a>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <nav id="navbar">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#materi">Materi</a>
+      <a href="aktivitas.html">Aktivitas</a>
+      <a href="kuis.html">Kuis</a>
+      <a href="referensi.html">Referensi</a>
+      <a href="video.html" class="active">Video Pembelajaran</a>
+    </nav>
+  </header>
+
+  <!-- HEADER HALAMAN -->
+  <section class="page-header">
+    <h1>Video Pembelajaran</h1>
+    <p>
+      Pelajari jaringan komputer melalui video pembelajaran
+      agar lebih mudah memahami materi.
+    </p>
+  </section>
+
+  <!-- DAFTAR VIDEO -->
+  <main class="video-container">
+
+    <div class="section-title">
+      <h2>Daftar Video Pembelajaran</h2>
+      <p>Pilih dan tonton video untuk menambah pemahamanmu.</p>
+    </div>
+
+    <div class="video-grid">
+
+      <!-- VIDEO 1 -->
+      <div class="video-card">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/dUxyZe1zsWQ"
+            title="Video Pembelajaran 1"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-number">VIDEO 01</span>
+          <h3>Video Pembelajaran 1</h3>
+          <p>Tonton video berikut untuk menambah wawasan tentang jaringan komputer.</p>
+        </div>
+      </div>
+
+      <!-- VIDEO 2 -->
+      <div class="video-card">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/dSJBZiXtT_g"
+            title="Video Pembelajaran 2"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-number">VIDEO 02</span>
+          <h3>Video Pembelajaran 2</h3>
+          <p>Simak penjelasan dalam video untuk memperdalam pemahaman materi.</p>
+        </div>
+      </div>
+
+      <!-- VIDEO 3 -->
+      <div class="video-card">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/U7W2Qw8NLf8"
+            title="Video Pembelajaran 3"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-number">VIDEO 03</span>
+          <h3>Video Pembelajaran 3</h3>
+          <p>Pelajari materi melalui video sebagai sumber belajar tambahan.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 TKJ Smart Learning | Media Pembelajaran Jaringan Komputer</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navbar").classList.toggle("show");
+    }
+
+    document.querySelectorAll("#navbar a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("navbar").classList.remove("show");
+      });
+    });
+  </script>
+
+</body>
+</html>
